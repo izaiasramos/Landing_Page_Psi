@@ -304,6 +304,16 @@
             border-top: 1px solid rgba(255, 255, 255, 0.14);
         }
 
+        .footer-credit {
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 0.82rem;
+            margin-top: 0.65rem;
+        }
+
+        .footer-credit a {
+            color: rgba(255, 255, 255, 0.72);
+        }
+
         .footer-section a {
             color: var(--light-text);
             text-decoration: none;
