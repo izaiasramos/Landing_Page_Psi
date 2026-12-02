@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ranking de Pesquisas SEO</title>
+  <style>
+    :root {
+      --bg: #f8f5f2;
+      --surface: #ffffff;
+      --text: #3f3f3f;
+      --muted: #6a6a6a;
+      --border: #eadfd7;
+      --accent: #f96d0e;
+      --accent-soft: #fff0e5;
+      --success-soft: #eef9f0;
+      --shadow: 0 14px 30px rgba(89, 55, 28, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 32px;
+      font-family: "Inter", "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #fcf8f5 0%, #f7f1eb 100%);
+      color: var(--text);
+    }
+
+    .wrap {
+      max-width: 1520px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      margin-bottom: 24px;
+      padding: 28px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #fff8f2 0%, #ffffff 100%);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 2rem;
+      color: #db5000;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 980px;
+    }
+
+    .column-index {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: #fffdfb;
+      border: 1px solid var(--border);
+    }
+
+    .column-index h2 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      color: #9a4b12;
+    }
+
+    .column-index ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    .column-index li {
+      margin-bottom: 8px;
+      line-height: 1.6;
+    }
+
+    .column-index p {
+      margin: 14px 0 8px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .column-index p:last-child { margin-bottom: 0; }
+
+    .table-shell {
+      overflow: auto;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 2200px;
+    }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #fff8f2;
+      color: #9a4b12;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #f1e7df;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    tbody tr:hover { background: #fffaf6; }
+
+    .rank {
+      font-weight: 800;
+      color: #db5000;
+      white-space: nowrap;
+    }
+
+    .query {
+      font-weight: 700;
+      color: #3f3f3f;
+      min-width: 260px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .t-transacional { background: var(--accent-soft); color: #b54e00; }
+    .t-navegacional { background: #eef3ff; color: #3057b4; }
+    .t-informacional { background: #e9f7f1; color: #1d7a56; }
+
+    .cluster-tag { background: #f4efe9; color: #77543d; }
+    .track-nucleo { background: #eef9f0; color: #1f6d40; }
+    .track-expansao { background: #fff4e6; color: #9a5b12; }
+    .quickwin-hot { background: #e8f7ee; color: #1c7a46; }
+    .quickwin-warm { background: #fff4e2; color: #9a5c12; }
+    .quickwin-cold { background: #f1f1f1; color: #6c6c6c; }
+
+    .priority-muito-alta,
+    .chance-muito-alta,
+    .mandatory-sim {
+      background: var(--success-soft);
+      color: #237443;
+    }
+
+    .priority-alta,
+    .chance-alta {
+      background: #fff6df;
+      color: #976a00;
+    }
+
+    .priority-media,
+    .chance-media,
+    .chance-baixa,
+    .mandatory-nao,
+    .chance-depende {
+      background: #f4f4f4;
+      color: #666;
+    }
+
+    .url-link {
+      color: #a0501e;
+      text-decoration: none;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .url-link:hover { text-decoration: underline; }
+
+    .goal {
+      font-weight: 700;
+      color: #8b4a18;
+      white-space: nowrap;
+    }
+
+    .cell-input { min-width: 120px; }
+
+    .field-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-input {
+      width: 100%;
+      min-height: 36px;
+      padding: 8px 10px;
+      border: 1px solid #e8d8ce;
+      border-radius: 10px;
+      background: #fffdfb;
+      color: var(--text);
+      font: inherit;
+      font-size: 0.9rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field-input:focus {
+      outline: none;
+      border-color: rgba(249, 109, 14, 0.5);
+      box-shadow: 0 0 0 4px rgba(249, 109, 14, 0.08);
+    }
+
+    .field-hint {
+      font-size: 0.72rem;
+      color: #a39286;
+      line-height: 1.35;
+    }
+
+    .notes { min-width: 320px; color: #666; }
+
+    .th-apareceu { text-align: center; }
+    .cell-apareceu { text-align: center; vertical-align: middle !important; padding-top: 10px; padding-bottom: 10px; }
+
+    .apareceu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.15rem;
+      font-weight: 900;
+      cursor: pointer;
+      background: none;
+      border: 2px solid transparent;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      user-select: none;
+    }
+
+    .apareceu-btn:hover { transform: scale(1.18); }
+
+    .apareceu-pendente {
+      background: #eeeae6;
+      color: #b8afa7;
+      border-color: #ddd8d2;
+    }
+
+    .apareceu-sim {
+      background: #d4f5e2;
+      color: #1a7a42;
+      border-color: #70d99a;
+      box-shadow: 0 0 0 4px rgba(100, 210, 140, 0.18);
+    }
+
+    .apareceu-nao {
+      background: #fde9e8;
+      color: #c0392b;
+      border-color: #f7aaaa;
+      box-shadow: 0 0 0 4px rgba(240, 100, 100, 0.14);
+    }
+
+    @media (max-width: 768px) {
+      body { padding: 14px; }
+      .hero { padding: 18px; border-radius: 18px; }
+      h1 { font-size: 1.45rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MZJD7B5Z" height="0" width="0"
+      style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <div class="wrap">
+    <section class="hero">
+      <h1>Ranking de Pesquisas SEO</h1>
+      <p class="subtitle">Monitoramento com 40 pesquisas dividido em Nucleo (alta chance e alta prioridade) e Expansao (termos mais amplos para medir ganho de autoridade). A coluna Quick Win mostra onde vale concentrar a checagem primeiro.</p>
+      <div class="column-index">
+        <h2>Como usar</h2>
+        <ul>
+          <li><strong>Faixa:</strong> Nucleo = termos para foco principal; Expansao = termos para ganhar visibilidade incremental.</li>
+          <li><strong>Quick Win:</strong> prioridade automatica de checagem com base em aderencia, plausibilidade e especificidade.</li>
+          <li><strong>URL alvo:</strong> página exata que deve ranquear para evitar canibalizacao.</li>
+          <li><strong>Plausibilidade:</strong> estimativa realista de ranqueamento no momento atual.</li>
+          <li><strong>Métricas 28d:</strong> preencha com dados do Search Console para medir evolução.</li>
+          <li><strong>Campos manuais:</strong> salvam historico dos 3 ultimos valores por termo.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="table-shell">
+      <table>
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Pesquisa</th>
+            <th class="th-apareceu">Apareceu?</th>
+            <th>Quick Win</th>
+            <th>URL Alvo</th>
+            <th>Intenção</th>
+            <th>Cluster</th>
+            <th>Faixa</th>
+            <th>Prioridade</th>
+            <th>Plausibilidade</th>
+            <th>Obrigatório</th>
+            <th>Meta SERP</th>
+            <th>Posição Atual</th>
+            <th>Última Verificação</th>
+            <th>Indexado</th>
+            <th>Impressões (28d)</th>
+            <th>Cliques (28d)</th>
+            <th>CTR (28d)</th>
+            <th>Posição Média (28d)</th>
+            <th>Observações</th>
+          </tr>
+        </thead>
+        <tbody id="ranking-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const rows = [
+      { rank: 1, pesquisa: 'psicóloga online para ansiedade', url: 'https://www.ansiedadepsicologa.com.br/', urlLabel: 'Home', intencao: 'Transacional', cluster: 'Conversao LP', faixa: 'Nucleo', prioridade: 'Muito alta', plausibilidade: 'Muito alta', obrigatorio: 'Sim', meta: 'Primeira página', observacoes: 'Termo principal de conversao.' },
+      { rank: 2, pesquisa: 'psicóloga para ansiedade online', url: 'https://www.ansiedadepsicologa.com.br/', urlLabel: 'Home', intencao: 'Transacional', cluster: 'Conversao LP', faixa: 'Nucleo', prioridade: 'Muito alta', plausibilidade: 'Muito alta', obrigatorio: 'Sim', meta: 'Primeira página', observacoes: 'Variacao direta de alta intencao.' },
+      { rank: 3, pesquisa: 'terapia online para ansiedade', url: 'https://www.ansiedadepsicologa.com.br/', urlLabel: 'Home', intencao: 'Transacional', cluster: 'Conversao LP', faixa: 'Nucleo', prioridade: 'Muito alta', plausibilidade: 'Alta', obrigatorio: 'Sim', meta: 'Primeira página', observacoes: 'Busca comercial forte.' },
+      { rank: 4, pesquisa: 'psicóloga ansiedade online', url: 'https://www.ansiedadepsicologa.com.br/', urlLabel: 'Home', intencao: 'Transacional', cluster: 'Conversao LP', faixa: 'Nucleo', prioridade: 'Muito alta', plausibilidade: 'Alta', obrigatorio: 'Sim', meta: 'Primeira página', observacoes: 'Variacao curta recorrente.' },
+      { rank: 5, pesquisa: 'psicóloga para ansiedade', url: 'https://www.ansiedadepsicologa.com.br/ansiedade/', urlLabel: 'Categoria ansiedade', intencao: 'Transacional', cluster: 'Ansiedade Conteudo', faixa: 'Nucleo', prioridade: 'Muito alta', plausibilidade: 'Alta', obrigatorio: 'Sim', meta: 'Primeira página', observacoes: 'Palavra central da categoria.' },
+      { rank: 6, pesquisa: 'terapia para ansiedade', url: 'https://www.ansiedadepsicologa.com.br/ansiedade/', urlLabel: 'Categoria ansiedade', intencao: 'Transacional', cluster: 'Ansiedade Conteudo', faixa: 'Nucleo', prioridade: 'Muito alta', plausibilidade: 'Média', obrigatorio: 'Sim', meta: 'Top 10', observacoes: 'Termo amplo para captacao.' },
+      { rank: 7, pesquisa: 'psicóloga online autoestima', url: 'https://www.ansiedadepsicologa.com.br/', urlLabel: 'Home', intencao: 'Transacional', cluster: 'Conversao LP', faixa: 'Nucleo', prioridade: 'Alta', plausibilidade: 'Alta', obrigatorio: 'Sim', meta: 'Primeira página', observacoes: 'Dor recorrente na LP.' },
+      { rank: 8, pesquisa: 'psicóloga para autoestima', url: 'https://www.ansiedadepsicologa.com.br/', urlLabel: 'Home', intencao: 'Transacional', cluster: 'Conversao LP', faixa: 'Nucleo', prioridade: 'Alta', plausibilidade: 'Média', obrigatorio: 'Sim', meta: 'Top 10', observacoes: 'Variacao sem online.' },
+      { rank: 9, pesquisa: 'psicóloga para relacionamentos', url: 'https://www.ansiedadepsicologa.com.br/relacionamentos/', urlLabel: 'Categoria relacionamentos', intencao: 'Transacional', cluster: 'Relacionamentos Conteudo', faixa: 'Nucleo', prioridade: 'Alta', plausibilidade: 'Alta', obrigatorio: 'Sim', meta: 'Primeira página', observacoes: 'Termo central da categoria.' },
+      { rank: 10, pesquisa: 'terapia online para relacionamentos', url: 'https://www.ansiedadepsicologa.com.br/relacionamentos/', urlLabel: 'Categoria relacionamentos', intencao: 'Transacional', cluster: 'Relacionamentos Conteudo', faixa: 'Nucleo', prioridade: 'Alta', plausibilidade: 'Média', obrigatorio: 'Sim', meta: 'Top 10', observacoes: 'Variacao comercial relevante.' },
+      { rank: 11, pesquisa: 'Jéssica Lopes psicóloga', url: 'https://www.ansiedadepsicologa.com.br/', urlLabel: 'Home', intencao: 'Navegacional', cluster: 'Marca', faixa: 'Nucleo', prioridade: 'Muito alta', plausibilidade: 'Depende de indexação', obrigatorio: 'Sim', meta: 'Top 3', observacoes: 'Busca de marca obrigatoria.' },
+      { rank: 12, pesquisa: 'ansiedade psicóloga', url: 'https://www.ansiedadepsicologa.com.br/', urlLabel: 'Home', intencao: 'Transacional', cluster: 'Marca', faixa: 'Nucleo', prioridade: 'Alta', plausibilidade: 'Média', obrigatorio: 'Sim', meta: 'Top 10', observacoes: 'Busca aderente ao dominio.' },
+      { rank: 13, pesquisa: 'como saber se a ansiedade está piorando', url: 'https://www.ansiedadepsicologa.com.br/ansiedade/como-saber-se-a-ansiedade-esta-piorando/', urlLabel: 'Artigo ansiedade', intencao: 'Informacional', cluster: 'Ansiedade Conteudo', faixa: 'Nucleo', prioridade: 'Alta', plausibilidade: 'Alta', obrigatorio: 'Sim', meta: 'Top 10', observacoes: 'Keyword principal do artigo.' },
+      { rank: 14, pesquisa: 'sinais de ansiedade piorando', url: 'https://www.ansiedadepsicologa.com.br/ansiedade/como-saber-se-a-ansiedade-esta-piorando/', urlLabel: 'Artigo ansiedade', intencao: 'Informacional', cluster: 'Ansiedade Conteudo', faixa: 'Nucleo', prioridade: 'Alta', plausibilidade: 'Alta', obrigatorio: 'Sim', meta: 'Top 10', observacoes: 'Variacao de alta aderencia.' },
+      { rank: 15, pesquisa: 'ansiedade piorando sintomas', url: 'https://www.ansiedadepsicologa.com.br/ansiedade/como-saber-se-a-ansiedade-esta-piorando/', urlLabel: 'Artigo ansiedade', intencao: 'Informacional', cluster: 'Ansiedade Conteudo', faixa: 'Nucleo', prioridade: 'Alta', plausibilidade: 'Média', obrigatorio: 'Sim', meta: 'Top 10', observacoes: 'Semantica complementar.' },
+      { rank: 16, pesquisa: 'ansiedade constante o que fazer', url: 'https://www.ansiedadepsicologa.com.br/ansiedade/', urlLabel: 'Categoria ansiedade', intencao: 'Informacional', cluster: 'Ansiedade Conteudo', faixa: 'Nucleo', prioridade: 'Média', plausibilidade: 'Média', obrigatorio: 'Sim', meta: 'Top 10', observacoes: 'Meio de funil informacional.' },
+      { rank: 17, pesquisa: 'relacionamento que me faz mal', url: 'https://www.ansiedadepsicologa.com.br/relacionamentos/como-saber-se-estou-em-um-relacionamento-que-me-faz-mal/', urlLabel: 'Artigo relacionamentos', intencao: 'Informacional', cluster: 'Relacionamentos Conteudo', faixa: 'Nucleo', prioridade: 'Alta', plausibilidade: 'Alta', obrigatorio: 'Sim', meta: 'Top 10', observacoes: 'Keyword principal do artigo.' },
+      { rank: 18, pesquisa: 'sinais de relacionamento tóxico', url: 'https://www.ansiedadepsicologa.com.br/relacionamentos/como-saber-se-estou-em-um-relacionamento-que-me-faz-mal/', urlLabel: 'Artigo relacionamentos', intencao: 'Informacional', cluster: 'Relacionamentos Conteudo', faixa: 'Nucleo', prioridade: 'Alta', plausibilidade: 'Alta', obrigatorio: 'Sim', meta: 'Top 10', observacoes: 'Termo informacional relevante.' },
+      { rank: 19, pesquisa: 'como saber se estou em um relacionamento ruim', url: 'https://www.ansiedadepsicologa.com.br/relacionamentos/como-saber-se-estou-em-um-relacionamento-que-me-faz-mal/', urlLabel: 'Artigo relacionamentos', intencao: 'Informacional', cluster: 'Relacionamentos Conteudo', faixa: 'Nucleo', prioridade: 'Alta', plausibilidade: 'Média', obrigatorio: 'Sim', meta: 'Top 10', observacoes: 'Variacao do tema do artigo.' },
+      { rank: 20, pesquisa: 'dependência emocional sinais', url: 'https://www.ansiedadepsicologa.com.br/relacionamentos/', urlLabel: 'Categoria relacionamentos', intencao: 'Informacional', cluster: 'Relacionamentos Conteudo', faixa: 'Nucleo', prioridade: 'Média', plausibilidade: 'Média', obrigatorio: 'Sim', meta: 'Top 10', observacoes: 'Expansao de autoridade no tema.' },
+      { rank: 21, pesquisa: 'jéssica lopes psicóloga ansiedade', url: 'https://www.ansiedadepsicologa.com.br/', urlLabel: 'Home', intencao: 'Navegacional', cluster: 'Marca', faixa: 'Expansao', prioridade: 'Alta', plausibilidade: 'Alta', obrigatorio: 'Nao', meta: 'Top 10', observacoes: 'Busca de marca + especialidade.' },
+      { rank: 22, pesquisa: 'jéssica lopes psicóloga online', url: 'https://www.ansiedadepsicologa.com.br/', urlLabel: 'Home', intencao: 'Navegacional', cluster: 'Marca', faixa: 'Expansao', prioridade: 'Alta', plausibilidade: 'Alta', obrigatorio: 'Nao', meta: 'Top 10', observacoes: 'Variacao de marca com servico.' },
+      { rank: 23, pesquisa: 'ansiedade psicologa online', url: 'https://www.ansiedadepsicologa.com.br/', urlLabel: 'Home', intencao: 'Transacional', cluster: 'Marca', faixa: 'Expansao', prioridade: 'Alta', plausibilidade: 'Alta', obrigatorio: 'Nao', meta: 'Top 10', observacoes: 'Long-tail aderente ao dominio.' },
+      { rank: 24, pesquisa: 'ansiedade psicologa jéssica lopes', url: 'https://www.ansiedadepsicologa.com.br/', urlLabel: 'Home', intencao: 'Navegacional', cluster: 'Marca', faixa: 'Expansao', prioridade: 'Alta', plausibilidade: 'Alta', obrigatorio: 'Nao', meta: 'Top 10', observacoes: 'Busca muito especifica de marca.' },
+      { rank: 25, pesquisa: 'psicóloga para ansiedade e autoestima', url: 'https://www.ansiedadepsicologa.com.br/', urlLabel: 'Home', intencao: 'Transacional', cluster: 'Conversao LP', faixa: 'Expansao', prioridade: 'Alta', plausibilidade: 'Alta', obrigatorio: 'Nao', meta: 'Top 10', observacoes: 'Combina os dois temas da LP.' },
+      { rank: 26, pesquisa: 'terapia online ansiedade e autoestima', url: 'https://www.ansiedadepsicologa.com.br/', urlLabel: 'Home', intencao: 'Transacional', cluster: 'Conversao LP', faixa: 'Expansao', prioridade: 'Alta', plausibilidade: 'Alta', obrigatorio: 'Nao', meta: 'Top 10', observacoes: 'Long-tail com alta aderencia.' },
+      { rank: 27, pesquisa: 'psicóloga para crise de ansiedade online', url: 'https://www.ansiedadepsicologa.com.br/ansiedade/', urlLabel: 'Categoria ansiedade', intencao: 'Transacional', cluster: 'Ansiedade Conteudo', faixa: 'Expansao', prioridade: 'Alta', plausibilidade: 'Alta', obrigatorio: 'Nao', meta: 'Top 10', observacoes: 'Intencao comercial especifica.' },
+      { rank: 28, pesquisa: 'psicóloga para ansiedade adultos', url: 'https://www.ansiedadepsicologa.com.br/ansiedade/', urlLabel: 'Categoria ansiedade', intencao: 'Transacional', cluster: 'Ansiedade Conteudo', faixa: 'Expansao', prioridade: 'Alta', plausibilidade: 'Alta', obrigatorio: 'Nao', meta: 'Top 10', observacoes: 'Aderente ao publico-alvo.' },
+      { rank: 29, pesquisa: 'como saber se a ansiedade está piorando psicóloga', url: 'https://www.ansiedadepsicologa.com.br/ansiedade/como-saber-se-a-ansiedade-esta-piorando/', urlLabel: 'Artigo ansiedade', intencao: 'Informacional', cluster: 'Ansiedade Conteudo', faixa: 'Expansao', prioridade: 'Média', plausibilidade: 'Alta', obrigatorio: 'Nao', meta: 'Top 10', observacoes: 'Termo de artigo com contexto clinico.' },
+      { rank: 30, pesquisa: 'ansiedade está piorando', url: 'https://www.ansiedadepsicologa.com.br/ansiedade/como-saber-se-a-ansiedade-esta-piorando/', urlLabel: 'Artigo ansiedade', intencao: 'Informacional', cluster: 'Ansiedade Conteudo', faixa: 'Expansao', prioridade: 'Média', plausibilidade: 'Alta', obrigatorio: 'Nao', meta: 'Top 10', observacoes: 'Variacao curta de alta aderencia.' },
+      { rank: 31, pesquisa: 'sinais de ansiedade grave', url: 'https://www.ansiedadepsicologa.com.br/ansiedade/como-saber-se-a-ansiedade-esta-piorando/', urlLabel: 'Artigo ansiedade', intencao: 'Informacional', cluster: 'Ansiedade Conteudo', faixa: 'Expansao', prioridade: 'Média', plausibilidade: 'Média', obrigatorio: 'Nao', meta: 'Top 20', observacoes: 'Semantica proxima do artigo.' },
+      { rank: 32, pesquisa: 'psicóloga para relacionamentos online', url: 'https://www.ansiedadepsicologa.com.br/relacionamentos/', urlLabel: 'Categoria relacionamentos', intencao: 'Transacional', cluster: 'Relacionamentos Conteudo', faixa: 'Expansao', prioridade: 'Alta', plausibilidade: 'Alta', obrigatorio: 'Nao', meta: 'Top 10', observacoes: 'Variacao comercial da categoria.' },
+      { rank: 33, pesquisa: 'psicóloga para relacionamento difícil', url: 'https://www.ansiedadepsicologa.com.br/relacionamentos/', urlLabel: 'Categoria relacionamentos', intencao: 'Transacional', cluster: 'Relacionamentos Conteudo', faixa: 'Expansao', prioridade: 'Alta', plausibilidade: 'Alta', obrigatorio: 'Nao', meta: 'Top 10', observacoes: 'Long-tail mais especifica.' },
+      { rank: 34, pesquisa: 'terapia online para relacionamento difícil', url: 'https://www.ansiedadepsicologa.com.br/relacionamentos/', urlLabel: 'Categoria relacionamentos', intencao: 'Transacional', cluster: 'Relacionamentos Conteudo', faixa: 'Expansao', prioridade: 'Alta', plausibilidade: 'Média', obrigatorio: 'Nao', meta: 'Top 20', observacoes: 'Intencao de atendimento.' },
+      { rank: 35, pesquisa: 'como saber se estou em um relacionamento que me faz mal', url: 'https://www.ansiedadepsicologa.com.br/relacionamentos/como-saber-se-estou-em-um-relacionamento-que-me-faz-mal/', urlLabel: 'Artigo relacionamentos', intencao: 'Informacional', cluster: 'Relacionamentos Conteudo', faixa: 'Expansao', prioridade: 'Alta', plausibilidade: 'Alta', obrigatorio: 'Nao', meta: 'Top 10', observacoes: 'Termo exato do artigo.' },
+      { rank: 36, pesquisa: 'relacionamento que faz mal sinais', url: 'https://www.ansiedadepsicologa.com.br/relacionamentos/como-saber-se-estou-em-um-relacionamento-que-me-faz-mal/', urlLabel: 'Artigo relacionamentos', intencao: 'Informacional', cluster: 'Relacionamentos Conteudo', faixa: 'Expansao', prioridade: 'Alta', plausibilidade: 'Alta', obrigatorio: 'Nao', meta: 'Top 10', observacoes: 'Variacao curta com boa aderencia.' },
+      { rank: 37, pesquisa: 'psicóloga para dependência emocional', url: 'https://www.ansiedadepsicologa.com.br/relacionamentos/', urlLabel: 'Categoria relacionamentos', intencao: 'Transacional', cluster: 'Relacionamentos Conteudo', faixa: 'Expansao', prioridade: 'Alta', plausibilidade: 'Média', obrigatorio: 'Nao', meta: 'Top 20', observacoes: 'Tema correlato do cluster.' },
+      { rank: 38, pesquisa: 'psicóloga para término amoroso online', url: 'https://www.ansiedadepsicologa.com.br/relacionamentos/', urlLabel: 'Categoria relacionamentos', intencao: 'Transacional', cluster: 'Relacionamentos Conteudo', faixa: 'Expansao', prioridade: 'Alta', plausibilidade: 'Média', obrigatorio: 'Nao', meta: 'Top 20', observacoes: 'Long-tail de dor relacional.' },
+      { rank: 39, pesquisa: 'psicóloga ansiedade e relacionamentos', url: 'https://www.ansiedadepsicologa.com.br/', urlLabel: 'Home', intencao: 'Transacional', cluster: 'Conversao LP', faixa: 'Expansao', prioridade: 'Média', plausibilidade: 'Média', obrigatorio: 'Nao', meta: 'Top 20', observacoes: 'Termo combinando pilares da LP.' },
+      { rank: 40, pesquisa: 'ansiedadepsicologa', url: 'https://www.ansiedadepsicologa.com.br/', urlLabel: 'Home', intencao: 'Navegacional', cluster: 'Marca', faixa: 'Expansao', prioridade: 'Média', plausibilidade: 'Alta', obrigatorio: 'Nao', meta: 'Top 10', observacoes: 'Busca de dominio/marca.' }
+    ];
+
+    const storageKey = 'ranking-pesquisas-seo-manual-fields-v2';
+    const state = readState();
+
+    const manualFields = [
+      { name: 'posicao_atual', placeholder: 'Ex.: 11', hint: 'Historico: 3 ultimos valores' },
+      { name: 'data_verificacao', placeholder: 'Ex.: 08/04/2026', hint: 'Data da checagem' },
+      { name: 'indexado', placeholder: 'Ex.: Sim, Nao, Parcial', hint: 'Status de indexacao' },
+      { name: 'impressoes_28d', placeholder: 'Ex.: 140', hint: 'Ultimos 28 dias (GSC)' },
+      { name: 'cliques_28d', placeholder: 'Ex.: 8', hint: 'Ultimos 28 dias (GSC)' },
+      { name: 'ctr_28d', placeholder: 'Ex.: 5,7%', hint: 'CTR da query em 28 dias' },
+      { name: 'posicao_media_28d', placeholder: 'Ex.: 12,4', hint: 'Posicao media em 28 dias' }
+    ];
+
+    const tbody = document.getElementById('ranking-body');
+    tbody.innerHTML = rows.map((row) => buildRow(row)).join('');
+
+    rows.forEach((row) => {
+      const rowKey = 'rank-' + row.rank;
+      manualFields.forEach((field) => {
+        const cell = document.querySelector('[data-row="' + row.rank + '"][data-field="' + field.name + '"]');
+        if (!cell) return;
+        renderInputCell(cell, rowKey, field);
+      });
+      const apareceuCell = document.querySelector('[data-row="' + row.rank + '"][data-field="apareceu"]');
+      if (apareceuCell) renderAparece(apareceuCell, rowKey);
+    });
+
+    function buildRow(row) {
+      return [
+        '<tr>',
+        '<td class="rank">' + row.rank + '</td>',
+        '<td class="query">' + escapeHtml(row.pesquisa) + '</td>',
+        '<td class="cell-apareceu" data-row="' + row.rank + '" data-field="apareceu"></td>',
+        '<td>' + buildQuickWinTag(row) + '</td>',
+        '<td><a class="url-link" href="' + row.url + '" target="_blank" rel="noopener">' + escapeHtml(row.urlLabel) + '</a></td>',
+        '<td>' + buildIntentTag(row.intencao) + '</td>',
+        '<td><span class="tag cluster-tag">' + escapeHtml(row.cluster) + '</span></td>',
+        '<td>' + buildTrackTag(row.faixa) + '</td>',
+        '<td>' + buildPriorityTag(row.prioridade) + '</td>',
+        '<td>' + buildChanceTag(row.plausibilidade) + '</td>',
+        '<td>' + buildMandatoryTag(row.obrigatorio) + '</td>',
+        '<td class="goal">' + escapeHtml(row.meta) + '</td>',
+        '<td class="cell-input" data-row="' + row.rank + '" data-field="posicao_atual"></td>',
+        '<td class="cell-input" data-row="' + row.rank + '" data-field="data_verificacao"></td>',
+        '<td class="cell-input" data-row="' + row.rank + '" data-field="indexado"></td>',
+        '<td class="cell-input" data-row="' + row.rank + '" data-field="impressoes_28d"></td>',
+        '<td class="cell-input" data-row="' + row.rank + '" data-field="cliques_28d"></td>',
+        '<td class="cell-input" data-row="' + row.rank + '" data-field="ctr_28d"></td>',
+        '<td class="cell-input" data-row="' + row.rank + '" data-field="posicao_media_28d"></td>',
+        '<td class="notes">' + escapeHtml(row.observacoes) + '</td>',
+        '</tr>'
+      ].join('');
+    }
+
+    function buildIntentTag(value) {
+      const cls = value === 'Transacional' ? 't-transacional' : value === 'Informacional' ? 't-informacional' : 't-navegacional';
+      return '<span class="tag ' + cls + '">' + escapeHtml(value) + '</span>';
+    }
+
+    function buildQuickWinTag(row) {
+      const level = getQuickWinLevel(row);
+      const cls = level === 'Alta' ? 'quickwin-hot' : level === 'Media' ? 'quickwin-warm' : 'quickwin-cold';
+      const label = level === 'Alta' ? 'Priorizar' : level === 'Media' ? 'Monitorar' : 'Secundaria';
+      return '<span class="tag ' + cls + '">' + label + '</span>';
+    }
+
+    function buildTrackTag(value) {
+      const cls = value === 'Nucleo' ? 'track-nucleo' : 'track-expansao';
+      return '<span class="tag ' + cls + '">' + escapeHtml(value) + '</span>';
+    }
+
+    function buildPriorityTag(value) {
+      const normalized = normalize(value);
+      const cls = normalized === 'muito alta' ? 'priority-muito-alta' : normalized === 'alta' ? 'priority-alta' : 'priority-media';
+      return '<span class="tag ' + cls + '">' + escapeHtml(value) + '</span>';
+    }
+
+    function buildChanceTag(value) {
+      const normalized = normalize(value);
+      const cls = normalized === 'muito alta' ? 'chance-muito-alta' : normalized === 'alta' ? 'chance-alta' : normalized === 'depende de indexacao' ? 'chance-depende' : normalized === 'baixa' ? 'chance-baixa' : 'chance-media';
+      return '<span class="tag ' + cls + '">' + escapeHtml(value) + '</span>';
+    }
+
+    function buildMandatoryTag(value) {
+      const cls = normalize(value) === 'sim' ? 'mandatory-sim' : 'mandatory-nao';
+      return '<span class="tag ' + cls + '">' + escapeHtml(value) + '</span>';
+    }
+
+    function getQuickWinLevel(row) {
+      const plausibilidade = normalize(row.plausibilidade);
+      const prioridade = normalize(row.prioridade);
+      const faixa = normalize(row.faixa);
+      const intencao = normalize(row.intencao);
+      const cluster = normalize(row.cluster);
+      const meta = normalize(row.meta);
+
+      const plausibilidadeAlta = plausibilidade === 'alta' || plausibilidade === 'muito alta';
+      const prioridadeAlta = prioridade === 'alta' || prioridade === 'muito alta';
+      const metaCurta = meta === 'top 10' || meta === 'primeira pagina' || meta === 'top 3';
+      const marca = cluster === 'marca' || intencao === 'navegacional';
+
+      if ((plausibilidadeAlta && prioridadeAlta && faixa === 'nucleo') || (marca && plausibilidade !== 'baixa') || (plausibilidadeAlta && metaCurta && row.rank >= 21)) {
+        return 'Alta';
+      }
+
+      if ((plausibilidade === 'media' && faixa === 'nucleo') || (plausibilidadeAlta && !prioridadeAlta) || (prioridadeAlta && metaCurta)) {
+        return 'Media';
+      }
+
+      return 'Baixa';
+    }
+
+    function readState() {
+      try {
+        return JSON.parse(localStorage.getItem(storageKey) || '{}');
+      } catch (error) {
+        return {};
+      }
+    }
+
+    function writeState() {
+      localStorage.setItem(storageKey, JSON.stringify(state));
+    }
+
+    function ensureFieldState(rowKey, fieldName) {
+      if (!state[rowKey]) state[rowKey] = {};
+      if (!state[rowKey][fieldName]) {
+        state[rowKey][fieldName] = { value: '', history: [] };
+      }
+      return state[rowKey][fieldName];
+    }
+
+    function buildHistory(fieldState, nextValue) {
+      const normalizedValue = (nextValue || '').trim();
+      const merged = [];
+
+      if (normalizedValue) merged.push(normalizedValue);
+
+      (fieldState.history || []).forEach(function (item) {
+        const normalizedItem = (item || '').trim();
+        if (!normalizedItem || merged.includes(normalizedItem)) return;
+        merged.push(normalizedItem);
+      });
+
+      return merged.slice(0, 3);
+    }
+
+    function renderInputCell(cell, rowKey, field) {
+      const fieldState = ensureFieldState(rowKey, field.name);
+      const listId = rowKey + '-' + field.name + '-history';
+      const wrapper = document.createElement('div');
+      const input = document.createElement('input');
+      const datalist = document.createElement('datalist');
+      const hint = document.createElement('div');
+
+      wrapper.className = 'field-shell';
+
+      input.className = 'field-input';
+      input.type = 'text';
+      input.placeholder = field.placeholder;
+      input.value = fieldState.value || '';
+      input.setAttribute('list', listId);
+      input.setAttribute('autocomplete', 'off');
+
+      datalist.id = listId;
+
+      hint.className = 'field-hint';
+      hint.textContent = field.hint;
+
+      syncDatalist(datalist, fieldState.history || []);
+
+      function persistValue() {
+        const currentFieldState = ensureFieldState(rowKey, field.name);
+        currentFieldState.value = input.value.trim();
+        currentFieldState.history = buildHistory(currentFieldState, input.value);
+        syncDatalist(datalist, currentFieldState.history);
+        writeState();
+      }
+
+      input.addEventListener('change', persistValue);
+      input.addEventListener('blur', persistValue);
+      input.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter') persistValue();
+      });
+
+      wrapper.appendChild(input);
+      wrapper.appendChild(datalist);
+      wrapper.appendChild(hint);
+      cell.appendChild(wrapper);
+    }
+
+    function renderAparece(cell, rowKey) {
+      const fieldState = ensureFieldState(rowKey, 'apareceu');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'apareceu-btn ' + getAparece('cls', fieldState.value || '');
+      btn.textContent = getAparece('symbol', fieldState.value || '');
+      btn.title = getAparece('label', fieldState.value || '');
+
+      btn.addEventListener('click', function () {
+        const current = fieldState.value || '';
+        const next = current === '' ? 'sim' : current === 'sim' ? 'nao' : '';
+        fieldState.value = next;
+        writeState();
+        btn.className = 'apareceu-btn ' + getAparece('cls', next);
+        btn.textContent = getAparece('symbol', next);
+        btn.title = getAparece('label', next);
+      });
+
+      cell.appendChild(btn);
+    }
+
+    function getAparece(prop, value) {
+      const map = {
+        cls:    { sim: 'apareceu-sim',       nao: 'apareceu-nao',          '': 'apareceu-pendente' },
+        symbol: { sim: '✓',                  nao: '✗',                     '': '?' },
+        label:  { sim: 'Apareceu na SERP',   nao: 'Não apareceu na SERP',  '': 'Clique para marcar' }
+      };
+      return (map[prop] && map[prop][value] !== undefined) ? map[prop][value] : map[prop][''];
+    }
+
+    function syncDatalist(datalist, items) {
+      datalist.innerHTML = '';
+      items.forEach(function (item) {
+        const option = document.createElement('option');
+        option.value = item;
+        datalist.appendChild(option);
+      });
+    }
+
+    function normalize(value) {
+      return String(value || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/\"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+  </script>
+</body>
+</html>

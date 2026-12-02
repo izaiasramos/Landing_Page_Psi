@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Direcionamento Editorial SEO - Semrush</title>
+  <style>
+    :root {
+      --bg: #f6f1eb;
+      --surface: #ffffff;
+      --surface-soft: #fff8f2;
+      --text: #352f2a;
+      --muted: #6c6259;
+      --border: #e8dbcf;
+      --accent: #d85b09;
+      --accent-soft: #fff0e4;
+      --green: #1d7a46;
+      --green-soft: #e8f7ee;
+      --blue: #2f5fb4;
+      --blue-soft: #eef3ff;
+      --amber: #9a6508;
+      --amber-soft: #fff5df;
+      --red: #ae3d31;
+      --red-soft: #fdecea;
+      --shadow: 0 18px 40px rgba(82, 56, 34, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 32px;
+      background: linear-gradient(180deg, #fcf8f4 0%, #f4ede6 100%);
+      color: var(--text);
+      font-family: "Inter", "Segoe UI", sans-serif;
+    }
+
+    .wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .hero,
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      padding: 30px;
+      margin-bottom: 24px;
+      background: linear-gradient(135deg, #fff7f0 0%, #ffffff 100%);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 16px 0 10px;
+      font-size: clamp(2rem, 3vw, 3rem);
+      line-height: 1.1;
+      color: #b44900;
+    }
+
+    .subtitle {
+      max-width: 980px;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 1rem;
+    }
+
+    .hero-grid,
+    .grid-3,
+    .grid-2 {
+      display: grid;
+      gap: 18px;
+    }
+
+    .hero-grid {
+      grid-template-columns: 1.15fr 0.85fr;
+      margin-top: 22px;
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-bottom: 24px;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-bottom: 24px;
+    }
+
+    .card,
+    .mini-card,
+    .note,
+    .week-card {
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: var(--surface-soft);
+    }
+
+    .card,
+    .note,
+    .week-card {
+      padding: 22px;
+    }
+
+    .mini-card {
+      padding: 18px;
+      background: #fffdfb;
+    }
+
+    .mini-card strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 1.05rem;
+      color: #8a4518;
+    }
+
+    .mini-card p,
+    .card p,
+    .week-card p,
+    .note p,
+    li {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .mini-card p,
+    .card p,
+    .week-card p,
+    .note p {
+      margin: 0;
+    }
+
+    .panel {
+      padding: 26px;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.5rem;
+      color: #8f4512;
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: 1.1rem;
+      color: #8a4518;
+    }
+
+    .section-copy {
+      margin: 0 0 20px;
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 1000px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .t-green { background: var(--green-soft); color: var(--green); }
+    .t-blue { background: var(--blue-soft); color: var(--blue); }
+    .t-amber { background: var(--amber-soft); color: var(--amber); }
+    .t-red { background: var(--red-soft); color: var(--red); }
+    .t-orange { background: var(--accent-soft); color: var(--accent); }
+
+    .table-shell {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: #fffdfb;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 980px;
+    }
+
+    th,
+    td {
+      padding: 14px 16px;
+      border-bottom: 1px solid #f1e5dc;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #fff7ef;
+      color: #8f4512;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    tbody tr:hover { background: #fff9f4; }
+
+    .kw {
+      font-weight: 700;
+      color: #39332d;
+    }
+
+    .priority-high { color: var(--green); font-weight: 800; }
+    .priority-mid { color: var(--amber); font-weight: 800; }
+    .priority-low { color: var(--red); font-weight: 800; }
+
+    ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .week-card h3 {
+      margin-bottom: 8px;
+    }
+
+    .week-label {
+      display: inline-flex;
+      align-items: center;
+      margin-bottom: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .path-list a {
+      color: #a24d17;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .path-list a:hover { text-decoration: underline; }
+
+    .footer-note {
+      margin-top: 16px;
+      font-size: 0.9rem;
+      color: #87796d;
+    }
+
+    @media (max-width: 1040px) {
+      .hero-grid,
+      .grid-3,
+      .grid-2,
+      .week-grid {
+        grid-template-columns: 1fr;
+      }
+
+      body { padding: 16px; }
+      .hero,
+      .panel { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <span class="eyebrow">Semrush + Direcionamento Editorial</span>
+      <h1>Oportunidades de conteudo para ansiedade com baixa concorrencia relativa</h1>
+      <p class="subtitle">Este documento consolida o que aparece nos prints do Semrush em 12/04/2026 e traduz os dados em decisoes editoriais praticas. A leitura correta e: os dados fazem sentido para direcionar conteudo, mas so ajudam de verdade quando a intencao da busca combina com o servico da psicologa e com o tipo de pagina que o Google ja esta premiando.</p>
+
+      <div class="hero-grid">
+        <div class="card">
+          <h2>Parecer direto</h2>
+          <p>Sim, a informacao do Semrush ajuda. Ela mostra temas com demanda real, concorrencia viavel e padroes de SERP. Isso e util para definir artigos, categorias de apoio, interlinking e calendario semanal. O ponto critico e nao perseguir volume pelo volume: varias palavras dos prints atraem buscas por remedio, CID ou respostas medicas rapidas, o que pode gerar trafego pouco qualificado para terapia.</p>
+          <div class="tag-row">
+            <span class="tag t-green">Faz sentido usar como direcao editorial</span>
+            <span class="tag t-blue">Nao deve ser seguido cegamente</span>
+            <span class="tag t-orange">Precisa filtrar por intencao</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Leitura estrategica</h2>
+          <ul>
+            <li>Palavras sobre sintomas, causas, diferencas e controle da ansiedade estao alinhadas com topo e meio de funil.</li>
+            <li>Palavras sobre remedio, calmante e CID tem volume, mas risco alto de desalinhamento comercial e clinico.</li>
+            <li>A SERP mostrada tem dominios fortes de saude, conteudo explicativo, video e image pack, o que sugere que o Google quer conteudo didatico, confiavel e bem estruturado.</li>
+            <li>O site ja possui base para ansiedade e um artigo sobre piora da ansiedade, o que ajuda a expandir cluster sem comecar do zero.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>O que o Semrush mostrou</h2>
+      <p class="section-copy">Nos prints aparecem dois grupos de sinal. O primeiro vem da Keyword Magic Tool, com filtros de baixa concorrencia relativa. O segundo vem do Keyword Overview e da SERP Analysis, concentrados no tema sintomas de crise de ansiedade.</p>
+
+      <div class="grid-3">
+        <div class="mini-card">
+          <strong>Keyword Magic Tool</strong>
+          <p>Filtro visivel com KD Easy e termos relacionados a ansiedade, incluindo sintomas, CID, remedio e calmante.</p>
+        </div>
+        <div class="mini-card">
+          <strong>Keyword Overview</strong>
+          <p>Cluster claro em torno de sintomas de crise de ansiedade, com variacoes e perguntas que podem virar pauta.</p>
+        </div>
+        <div class="mini-card">
+          <strong>SERP Analysis</strong>
+          <p>Concorrentes fortes de saude, AI Overview, video e image pack. Isso reforca a necessidade de profundidade e escaneabilidade.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Palavras-chave visiveis no print</h2>
+      <p class="section-copy">Abaixo esta a documentacao daquilo que aparece visivelmente nos prints. Alem dos numeros, o mais importante aqui e a coluna de aderencia: ela define se o termo vale como pauta principal, pauta secundaria ou apenas referencia de contexto.</p>
+
+      <div class="table-shell">
+        <table>
+          <thead>
+            <tr>
+              <th>Palavra-chave</th>
+              <th>Volume</th>
+              <th>KD</th>
+              <th>CPC</th>
+              <th>Aderencia ao site</th>
+              <th>Uso recomendado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="kw">ansiedade divertidamente</td>
+              <td>33.100</td>
+              <td>28</td>
+              <td>0,00</td>
+              <td><span class="priority-low">Baixa</span></td>
+              <td>Trafego curioso e sazonal. Nao priorizar como pauta principal.</td>
+            </tr>
+            <tr>
+              <td class="kw">cid ansiedade</td>
+              <td>33.100</td>
+              <td>29</td>
+              <td>0,20</td>
+              <td><span class="priority-low">Baixa</span></td>
+              <td>Buscaria resposta objetiva medica ou documental. So usar em artigo de apoio com contexto clinico e orientacao responsavel.</td>
+            </tr>
+            <tr>
+              <td class="kw">sintomas de crise de ansiedade</td>
+              <td>14.800</td>
+              <td>29</td>
+              <td>0,00</td>
+              <td><span class="priority-high">Alta</span></td>
+              <td>Excelente pauta principal. Forte encaixe com artigo educativo e CTA para atendimento.</td>
+            </tr>
+            <tr>
+              <td class="kw">ansiedade social</td>
+              <td>9.900</td>
+              <td>29</td>
+              <td>0,00</td>
+              <td><span class="priority-mid">Media</span></td>
+              <td>Boa oportunidade, mas pede artigo especifico e talvez categoria futura.</td>
+            </tr>
+            <tr>
+              <td class="kw">remedio para ansiedade sem receita</td>
+              <td>9.900</td>
+              <td>22</td>
+              <td>0,00</td>
+              <td><span class="priority-low">Baixa</span></td>
+              <td>Volume alto, mas intencao ruim para psicologia. Evitar como alvo principal.</td>
+            </tr>
+            <tr>
+              <td class="kw">remedio pra ansiedade</td>
+              <td>9.900</td>
+              <td>26</td>
+              <td>0,00</td>
+              <td><span class="priority-low">Baixa</span></td>
+              <td>Mesmo problema de intencao. Se abordar, focar em limites da automedicacao e quando procurar ajuda.</td>
+            </tr>
+            <tr>
+              <td class="kw">remedio natural para ansiedade</td>
+              <td>9.900</td>
+              <td>29</td>
+              <td>0,00</td>
+              <td><span class="priority-low">Baixa</span></td>
+              <td>Termo sensivel. Melhor nao transformar em eixo editorial central.</td>
+            </tr>
+            <tr>
+              <td class="kw">calmante natural para ansiedade</td>
+              <td>8.100</td>
+              <td>29</td>
+              <td>0,00</td>
+              <td><span class="priority-low">Baixa</span></td>
+              <td>Forte risco de busca por produto. Nao priorizar.</td>
+            </tr>
+            <tr>
+              <td class="kw">calmante para ansiedade</td>
+              <td>8.100</td>
+              <td>20</td>
+              <td>0,00</td>
+              <td><span class="priority-low">Baixa</span></td>
+              <td>Pode gerar muito clique errado. So usar como subtitulo comparativo em artigo mais amplo.</td>
+            </tr>
+            <tr>
+              <td class="kw">cid ansiedade generalizada</td>
+              <td>8.100</td>
+              <td>28</td>
+              <td>0,00</td>
+              <td><span class="priority-low">Baixa</span></td>
+              <td>Termo informativo, mas com intencao burocratica e medica. Prioridade baixa.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="footer-note">Termos associados visiveis na lateral do print: crise (218), causa (132), remedio (115), remedio sem acento (114), e (97), sobre (90), dor (79), sintomas (71), depressao (70), bom (68). Esses agrupamentos ajudam a entender quais subassuntos o Semrush enxerga com recorrencia.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Cluster mais promissor visto no Semrush</h2>
+      <p class="section-copy">O melhor sinal dos prints nao esta nos termos de remedio. Esta no bloco de sintomas de crise de ansiedade. Esse cluster combina alto volume, KD administravel e encaixe real com o servico, porque atrai pessoas que estao tentando entender o que sentem antes de procurar ajuda.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Variacoes de keyword</h3>
+          <ul>
+            <li><strong>crise de ansiedade sintomas</strong> - 33,1K - KD 32</li>
+            <li><strong>sintomas de crise de ansiedade</strong> - 14,8K - KD 29</li>
+            <li><strong>sintomas de crise de ansiedade no corpo</strong> - 5,4K - KD 27</li>
+            <li><strong>sintomas crise de ansiedade</strong> - 4,4K - KD 28</li>
+            <li><strong>crises de ansiedade sintomas</strong> - 2,4K - KD 32</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Perguntas do cluster</h3>
+          <ul>
+            <li><strong>o que causa crise de ansiedade sintomas</strong> - 720 - KD 33</li>
+            <li><strong>qual o sintoma de crise de ansiedade</strong> - 140 - KD 24</li>
+            <li><strong>o que e crise de ansiedade e quais os sintomas</strong> - 110 - KD 22</li>
+            <li><strong>qual o sintoma da crise de ansiedade</strong> - 110 - KD 29</li>
+            <li><strong>qual o sintoma de uma crise de ansiedade</strong> - 70 - KD indisponivel</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="note">
+        <h3>Conclusao pratica do cluster</h3>
+        <p>Se houver um unico eixo para expandir agora, ele deve ser: sintomas, sinais fisicos, diferenca entre ansiedade intensa e crise, causas mais comuns, o que fazer no momento da crise e quando procurar terapia. Esse conjunto tem coerencia editorial, abre varias pautas e permite criar uma malha interna forte entre home, categoria ansiedade e novos artigos.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>O que a SERP indica sobre o tipo de conteudo que funciona</h2>
+      <p class="section-copy">A analise de SERP visivel no print mostra um Google mais exigente para esse tema. Nao basta publicar um texto curto. O ranking esta ocupado por marcas de saude, conteudo explicativo e formatos multimodais.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Resultados visiveis no top 10</h3>
+          <ul class="path-list">
+            <li><a href="https://www.einstein.br/n/vida-saudavel/crise-de-ansiedade" target="_blank" rel="noopener">einstein.br</a></li>
+            <li><a href="https://www.saudeamericas.com.br/post/sintomas-de-crise-de-ansiedade/" target="_blank" rel="noopener">saudeamericas.com.br</a></li>
+            <li><a href="https://www.deceac.ufscar.br/saude-mental/o-que-fazer-crise-de-ansiedade" target="_blank" rel="noopener">ufscar.br</a></li>
+            <li><a href="https://www.youtube.com/watch?v=a1C8PxeLIGo" target="_blank" rel="noopener">youtube.com</a></li>
+            <li><a href="https://www.casadosaber.com.br/blog/ansiedade-sintomas-causas-crise-de-ansiedade-e-transtornos" target="_blank" rel="noopener">casadosaber.com.br</a></li>
+            <li><a href="https://www.tuasaude.com/sintomas-de-ansiedade/" target="_blank" rel="noopener">tuasaude.com</a></li>
+            <li><a href="https://www.gndi.com.br/w/duvidas-frequentes-planos-de-saude/entenda-a-ansiedade-sintomas-e-como-controlar" target="_blank" rel="noopener">gndi.com.br</a></li>
+            <li><a href="https://www.conexasaude.com.br/blog/crise-de-ansiedade/" target="_blank" rel="noopener">conexasaude.com.br</a></li>
+            <li><a href="https://regenerati.com.br/10-sintomas-fisicos-da-ansiedade/" target="_blank" rel="noopener">regenerati.com.br</a></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Licoes da SERP</h3>
+          <ul>
+            <li>Existe AI Overview. Conteudo precisa ser objetivo, confiavel e semanticamente completo.</li>
+            <li>Existe video na primeira pagina. Vale considerar video curto ou embed futuro em artigos-chave.</li>
+            <li>Existe image pack. Ilustracoes simples, checklist visual e imagens relevantes podem ajudar.</li>
+            <li>Os competidores explicam sintomas, causas, o que fazer e diferencas clinicas. Esse parece ser o formato esperado.</li>
+            <li>Para competir, o site precisa unir linguagem acessivel com profundidade clinica e forte sinal de credibilidade.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Como transformar os dados em estrategia real para o site</h2>
+      <p class="section-copy">O objetivo nao deve ser criar posts soltos. O melhor caminho e montar um cluster editorial de ansiedade com uma pagina central e artigos satelites que respondem perguntas especificas.</p>
+
+      <div class="grid-3">
+        <div class="mini-card">
+          <strong>Pilar principal</strong>
+          <p>Fortalecer <a href="https://www.ansiedadepsicologa.com.br/ansiedade/" target="_blank" rel="noopener">/ansiedade/</a> como pagina hub para o tema.</p>
+        </div>
+        <div class="mini-card">
+          <strong>Artigo ja existente</strong>
+          <p>Usar <a href="https://www.ansiedadepsicologa.com.br/ansiedade/como-saber-se-a-ansiedade-esta-piorando/" target="_blank" rel="noopener">como-saber-se-a-ansiedade-esta-piorando</a> como apoio para meio de funil.</p>
+        </div>
+        <div class="mini-card">
+          <strong>Proxima expansao</strong>
+          <p>Criar um nucleo de conteudos sobre crise de ansiedade, sintomas fisicos, controle e diferencas com panico.</p>
+        </div>
+      </div>
+
+      <div class="table-shell">
+        <table>
+          <thead>
+            <tr>
+              <th>Direcao</th>
+              <th>Faz sentido?</th>
+              <th>Por que</th>
+              <th>Acao</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="kw">Sintomas de crise de ansiedade</td>
+              <td><span class="priority-high">Sim</span></td>
+              <td>Alto volume, boa aderencia, favorece educacao + CTA clinica.</td>
+              <td>Criar artigo pilar e derivados.</td>
+            </tr>
+            <tr>
+              <td class="kw">Sintomas de ansiedade no corpo</td>
+              <td><span class="priority-high">Sim</span></td>
+              <td>Busca muito clara e humana; encaixa bem em explicacao de sinais fisicos.</td>
+              <td>Criar artigo dedicado ou secao robusta em artigo principal.</td>
+            </tr>
+            <tr>
+              <td class="kw">Ansiedade social</td>
+              <td><span class="priority-mid">Sim, com recorte</span></td>
+              <td>Termo forte, mas exige pagina bem especifica.</td>
+              <td>Entrar na fila depois do cluster de crise.</td>
+            </tr>
+            <tr>
+              <td class="kw">CID ansiedade / CID ansiedade generalizada</td>
+              <td><span class="priority-low">So como apoio</span></td>
+              <td>Busca documental, diagnostica ou burocratica.</td>
+              <td>Se abordar, responder com clareza e orientar procura profissional.</td>
+            </tr>
+            <tr>
+              <td class="kw">Remedio / calmante para ansiedade</td>
+              <td><span class="priority-low">Nao como foco</span></td>
+              <td>Intencao de produto ou automedicacao, baixo fit com a proposta do site.</td>
+              <td>Evitar como keyword principal.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Plano editorial semanal sugerido</h2>
+      <p class="section-copy">Abaixo esta um plano de oito semanas. Ele parte do cluster mais promissor visto no Semrush e cria uma sequencia de conteudos que se reforcam entre si. O ideal e publicar um artigo por semana com atualizacao da pagina <a href="https://www.ansiedadepsicologa.com.br/ansiedade/" target="_blank" rel="noopener">/ansiedade/</a> para distribuir links internos.</p>
+
+      <div class="week-grid">
+        <article class="week-card">
+          <span class="week-label">Semana 1</span>
+          <h3>Sintomas de crise de ansiedade: como identificar os sinais mais comuns</h3>
+          <p><strong>Keyword principal:</strong> sintomas de crise de ansiedade</p>
+          <p><strong>Secundarias:</strong> crise de ansiedade sintomas, o que e crise de ansiedade e quais os sintomas</p>
+          <p><strong>Objetivo:</strong> capturar o maior volume do cluster e construir um artigo base.</p>
+        </article>
+
+        <article class="week-card">
+          <span class="week-label">Semana 2</span>
+          <h3>Sintomas de crise de ansiedade no corpo: o que pode acontecer fisicamente</h3>
+          <p><strong>Keyword principal:</strong> sintomas de crise de ansiedade no corpo</p>
+          <p><strong>Secundarias:</strong> sintomas fisicos da ansiedade, corpo em alerta, falta de ar, tremor, aperto no peito</p>
+          <p><strong>Objetivo:</strong> atacar uma variacao especifica com boa busca e forte intencao informacional.</p>
+        </article>
+
+        <article class="week-card">
+          <span class="week-label">Semana 3</span>
+          <h3>O que causa crise de ansiedade: gatilhos, contexto emocional e padroes frequentes</h3>
+          <p><strong>Keyword principal:</strong> o que causa crise de ansiedade sintomas</p>
+          <p><strong>Secundarias:</strong> o que causa ansiedade, gatilhos emocionais, crise de ansiedade do nada</p>
+          <p><strong>Objetivo:</strong> responder pergunta direta e aumentar cobertura semantica do cluster.</p>
+        </article>
+
+        <article class="week-card">
+          <span class="week-label">Semana 4</span>
+          <h3>Crise de ansiedade ou sindrome do panico? Entenda as diferencas</h3>
+          <p><strong>Keyword principal:</strong> sintomas sindrome do panico</p>
+          <p><strong>Secundarias:</strong> panico crise, diferenca entre panico e ansiedade</p>
+          <p><strong>Objetivo:</strong> aproveitar o cluster estrategico mostrado no painel lateral do Semrush.</p>
+        </article>
+
+        <article class="week-card">
+          <span class="week-label">Semana 5</span>
+          <h3>Como aliviar a ansiedade no momento de crise sem se agredir ainda mais</h3>
+          <p><strong>Keyword principal:</strong> como aliviar a ansiedade</p>
+          <p><strong>Secundarias:</strong> ansiedade como controlar, o que fazer na crise de ansiedade</p>
+          <p><strong>Objetivo:</strong> unir informacao pratica com CTA para acompanhamento terapeutico.</p>
+        </article>
+
+        <article class="week-card">
+          <span class="week-label">Semana 6</span>
+          <h3>Quais sao os sintomas da ansiedade no dia a dia e quando eles pedem atencao</h3>
+          <p><strong>Keyword principal:</strong> quais sao os sintomas da ansiedade</p>
+          <p><strong>Secundarias:</strong> sintomas de ansiedade, ansiedade no corpo, ansiedade constante</p>
+          <p><strong>Objetivo:</strong> ampliar o cluster para buscas mais genericas e recorrentes.</p>
+        </article>
+
+        <article class="week-card">
+          <span class="week-label">Semana 7</span>
+          <h3>Ansiedade social: sinais, impacto nas relacoes e como procurar ajuda</h3>
+          <p><strong>Keyword principal:</strong> ansiedade social</p>
+          <p><strong>Secundarias:</strong> medo do julgamento, ansiedade em situacoes sociais</p>
+          <p><strong>Objetivo:</strong> abrir novo subcluster alinhado ao posicionamento da psicologa.</p>
+        </article>
+
+        <article class="week-card">
+          <span class="week-label">Semana 8</span>
+          <h3>Ansiedade piorando: quando os sinais mostram que voce nao deve adiar ajuda</h3>
+          <p><strong>Keyword principal:</strong> ansiedade esta piorando</p>
+          <p><strong>Secundarias:</strong> sinais de ansiedade piorando, sintomas de ansiedade grave</p>
+          <p><strong>Objetivo:</strong> reforcar e atualizar o artigo ja existente com o aprendizado dos novos posts.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Regras editoriais para esses conteudos ranquearem melhor</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>O que fazer em cada artigo</h3>
+          <ul>
+            <li>Abrir com resposta curta e clara para a pergunta principal.</li>
+            <li>Usar H2 e H3 com variacoes da busca, sem exagero de repeticao.</li>
+            <li>Trazer sinais concretos, exemplos do dia a dia e linguagem acolhedora.</li>
+            <li>Incluir secao de quando procurar ajuda profissional.</li>
+            <li>Linkar para home, categoria ansiedade e artigo relacionado.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>O que evitar</h3>
+          <ul>
+            <li>Promessa de cura rapida ou linguagem medica que ultrapasse o papel da psicologa.</li>
+            <li>Mirar palavras de remedio e calmante como eixo principal do blog.</li>
+            <li>Artigos curtos, rasos ou sem estrutura de FAQ.</li>
+            <li>Conteudos sem prova de credibilidade, autoria e contexto clinico.</li>
+            <li>Publicar textos isolados sem interligacao entre paginas.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="note">
+        <h3>Formato ideal por post</h3>
+        <p>Titulo claro, resumo inicial de 2 a 3 frases, secoes objetivas, lista de sintomas ou sinais, diferenca entre situacoes parecidas, FAQ curta e CTA final para atendimento online. Esse formato conversa melhor com o tipo de resultado que o print da SERP sugere.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Conclusao executiva</h2>
+      <p class="section-copy">Sim, o Semrush trouxe informacoes uteis para direcionar a estrategia de conteudo. A principal oportunidade nao esta em perseguir qualquer termo facil, mas em construir autoridade em torno do cluster de sintomas de crise de ansiedade e derivados. Esse e o bloco que melhor combina volume, concorrencia viavel e aderencia ao atendimento psicologico do site.</p>
+      <div class="tag-row">
+        <span class="tag t-green">Priorizar: sintomas, causas, controle, diferencas, sinais no corpo</span>
+        <span class="tag t-amber">Fila secundaria: ansiedade social</span>
+        <span class="tag t-red">Baixa prioridade: remedio, calmante, CID</span>
+      </div>
+      <p class="footer-note">Base utilizada: somente os dados visiveis nos prints enviados do Semrush. Se houver exportacao CSV ou lista completa, este direcionamento pode ser refinado em um mapa editorial ainda mais preciso.</p>
+    </section>
+  </div>
+</body>
+</html>
